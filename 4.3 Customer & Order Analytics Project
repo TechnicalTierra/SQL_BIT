@@ -27,13 +27,16 @@ AND cus.order_id <> "";
 
 /*Question #4: Which product was the cheapest one sold in January, and what was the price?*/ 
 SELECT jan.product, MIN(jan.price)
-FROM BIT_DB.customers cus
-JOIN JanSales jan
-ON cus.order_id = jan.orderID 
-GROUP BY product, price
-ORDER BY price ASC
-LIMIT 1;
+SELECT product, MIN(price)
+FROM BIT_DB.JanSales
+
 
 /*Question #5: What is the total revenue for each product sold in January?
 (Revenue can be calculated using the number of products sold and the price of the products).*/
+SELECT product, SUM(quantity)*price as Revenue
+FROM BIT_DB.JanSales
+GROUP BY product;
+
+
+
 
