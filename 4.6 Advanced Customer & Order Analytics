@@ -6,3 +6,14 @@ AND length(orderid) = 6
 AND orderid <> 'Order ID'
 GROUP BY product;
 
+/*Query 2*/
+
+/*Query 3*/
+
+/*Query 4: You’ve been given the following results from the MaySales table. Can you reverse engineer a SQL query that returns these results? The result set will naturally only return 10 rows (i.e., you will not have to use LIMIT to get to 10 results).*/ 
+SELECT location, orderID
+FROM BIT_DB.MaySales
+WHERE orderID LIKE "1943_5"
+AND length(orderid) = 6
+AND orderid <> 'Order ID'
+ORDER BY orderID;
