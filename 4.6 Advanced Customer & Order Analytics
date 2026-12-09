@@ -17,3 +17,14 @@ WHERE orderID LIKE "1943_5"
 AND length(orderid) = 6
 AND orderid <> 'Order ID'
 ORDER BY orderID;
+
+
+/*Query 5: Which product brought in the most revenue in January and how much revenue did it bring in total? In other words, show the one product that generated the most revenue (revenue being equivalent to quantity of an item multiplied by the item’s price). 
+*/
+SELECT product, quantity, SUM(quantity), price, SUM(quantity * price) AS revenue
+FROM BIT_DB.JanSales
+WHERE length(orderid) = 6
+AND orderid <> 'Order ID'
+GROUP BY product
+ORDER BY SUM(quantity * price) DESC
+LIMIT 1;
