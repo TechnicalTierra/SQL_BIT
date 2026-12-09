@@ -1,0 +1,8 @@
+/*Query 1: How many of each type of headphone were sold in February? In other words, what is the sum of the quantity of products sold that have “headphones” in the name from the February dataset? Group the results by product.*/
+SELECT product, SUM(quantity)
+FROM BIT_DB.FebSales
+WHERE product LIKE '%headphone%'
+AND length(orderid) = 6
+AND orderid <> 'Order ID'
+GROUP BY product;
+
